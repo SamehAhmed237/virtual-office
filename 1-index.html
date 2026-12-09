@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#001a4d">
+<meta name="description" content="Space Technology — virtual office: team, departments and tasks in one place.">
+<title>Space Technology — المكتب الافتراضي</title>
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-logo" src="logo.png" alt="Space Technology">
+    <div class="brand-text">
+      <strong id="brandName">Space Technology</strong>
+      <span data-i18n="app.subtitle">المكتب الافتراضي</span>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="Views">
+    <button class="tab is-active" data-view="office" type="button">
+      <span class="tab-ico" aria-hidden="true">◉</span><span data-i18n="nav.office">المكتب</span>
+    </button>
+    <button class="tab" data-view="board" type="button">
+      <span class="tab-ico" aria-hidden="true">▤</span><span data-i18n="nav.board">المهام</span>
+    </button>
+    <button class="tab" data-view="day" type="button">
+      <span class="tab-ico" aria-hidden="true">☀</span><span data-i18n="nav.day">اليوم</span>
+    </button>
+    <button class="tab" data-view="settings" type="button">
+      <span class="tab-ico" aria-hidden="true">⚙</span><span data-i18n="nav.settings">الإعدادات</span>
+    </button>
+  </nav>
+
+  <div class="topbar-actions">
+    <button id="langBtn" class="btn btn-ghost btn-sm" type="button" title="Language">EN</button>
+  </div>
+</header>
+
+<div id="demoBanner" class="banner" hidden></div>
+
+<main id="main">
+
+  <section id="view-office" class="view is-active">
+    <div class="stage" id="stage">
+      <canvas id="scene"></canvas>
+      <div id="map2d" class="map2d" hidden></div>
+      <div class="stage-top"><div id="deptChips" class="chips"></div></div>
+      <div class="stage-bottom">
+        <p class="hint" id="stageHint" data-i18n="office.hint">اسحب للدوران · اضغط على أي شخص أو قسم</p>
+        <div class="stage-btns">
+          <button id="modeBtn" class="btn btn-ghost btn-sm" type="button"></button>
+          <button id="resetCamBtn" class="btn btn-ghost btn-sm" type="button" data-i18n="office.reset">إعادة الضبط</button>
+        </div>
+      </div>
+      <div id="webglFallback" class="webgl-fallback" hidden></div>
+    </div>
+  </section>
+
+  <section id="view-board" class="view">
+    <div class="board-head">
+      <div>
+        <h2 data-i18n="board.title">لوحة المهام</h2>
+        <p class="muted" id="boardSub"></p>
+      </div>
+      <div class="board-tools">
+        <select id="filterDept" class="input input-sm" aria-label="Department"></select>
+        <label class="check"><input type="checkbox" id="filterMine"><span data-i18n="board.mine">مهامي فقط</span></label>
+        <button id="newTaskBtn" class="btn btn-primary btn-sm" type="button" data-i18n="board.new">مهمة جديدة</button>
+        <button id="leadsBtn" class="btn btn-ghost btn-sm" type="button" data-i18n="board.leads">سجل العملاء</button>
+      </div>
+    </div>
+    <div id="boardCols" class="board-cols"></div>
+  </section>
+
+  <section id="view-day" class="view">
+    <div class="board-head">
+      <div>
+        <h2 data-i18n="day.title">لوحة اليوم</h2>
+        <p class="muted" id="daySub"></p>
+      </div>
+      <div class="board-tools">
+        <button id="dayNewTaskBtn" class="btn btn-primary btn-sm" type="button" data-i18n="board.new">مهمة جديدة</button>
+      </div>
+    </div>
+    <div id="dayGroups" class="day-groups"></div>
+  </section>
+
+  <section id="view-settings" class="view">
+    <div class="board-head">
+      <div>
+        <h2 data-i18n="settings.title">الإعدادات</h2>
+        <p class="muted" id="settingsSub"></p>
+      </div>
+    </div>
+    <div id="settingsBody" class="settings-body"></div>
+  </section>
+
+</main>
+
+<aside id="sheet" class="sheet" aria-hidden="true" role="dialog" aria-modal="false">
+  <div class="sheet-inner">
+    <button id="sheetClose" class="sheet-close" type="button" aria-label="Close">✕</button>
+    <div id="sheetBody"></div>
+  </div>
+</aside>
+<div id="scrim" class="scrim" hidden></div>
+
+<div id="modalRoot" class="modal-root" hidden></div>
+<div id="toast" class="toast" hidden></div>
+
+<noscript>
+  <div class="banner">This app needs JavaScript. / هذا التطبيق يحتاج تفعيل JavaScript.</div>
+</noscript>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
